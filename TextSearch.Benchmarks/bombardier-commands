@@ -1,0 +1,15 @@
+bombardier -c 200 -d 1m -H "Content-Type: application/json" -m POST -b '{      
+    "terms": {   
+        "field1": ["value1"]
+    },                  
+    "occurence_operator": "SHOULD",
+    "limit": 100
+}' http://localhost:5000/index/find 
+
+bombardier -c 100 -d 5m -t 5s -H "Content-Type: application/json" -m POST -b '{
+    "document": {
+        "field1": "123",
+        "field2": "123",
+        "field3": "123"
+    }
+}' http://localhost:5000/index/write
